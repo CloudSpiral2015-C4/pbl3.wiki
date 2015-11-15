@@ -25,7 +25,29 @@
 * 「仮想HUB名」: VPN
 * 「ユーザ名」: vpn
 * 「パスワード」: *******
+
 を項目に入力して「OK」をクリックする．
 
+## ステップ３
+### build.xmlの編集
+1. build-common.xml: `<property name="ssh.server" value="立ち上げたEMRのDNS名"/>`
+2. build-common.xml: `<property name="ssh.key" value="C:/pbl/ssh_key/cs2015c4_key.pem">`
+3. build.xml: `<target name="run.実行MRクラス名">`
+4. build.xml: `<sshexec .. command="hadoop jar main.jar posmining.example.実行MRクラス名 s3://cspiral-bigdata/posdata/">`
+
+## ステップ４
+1. build.xml を右クリック -> 「実行」-> 「Ant ビルド(2)」をクリック
+2. 実行する　ターゲットにチェックして「実行」をクリック
+
+## ステップ５
+1. 「http://DNS名:9100」にアクセスすると実行過程を確認出来る
+
+## ステップ６
+### 入力データを確認する
+1. トップページ -> 「ストレージ & コンテンツ配信」-> S3のアイコンをクリック
+
+### 結果を取得する
+1. 「http://DNS名:9101」にアクセス
+2. Browse the filesystemのリンクから /user/hadoop/out/ からダウンロードする．
 
 
